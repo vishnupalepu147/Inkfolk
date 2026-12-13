@@ -1,0 +1,466 @@
+.example {
+  display: grid;
+  grid-template-columns: 28% 35% minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 6px 25px -18px #15152626;
+}
+.example section {
+  min-width: 0;
+}
+.example section + section {
+  border-left: 1px solid var(--line);
+}
+.example .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+}
+.heading h2,
+.profile h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+.heading span,
+.person small,
+.meta small,
+.activity small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.team,
+.chat {
+  padding: clamp(18px, 2vw, 27px);
+}
+.team {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.search,
+.composer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 11px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+}
+.search:focus-within,
+.composer:focus-within {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--lavender);
+}
+.search input,
+.composer input {
+  background: transparent;
+  padding: 0;
+  color: var(--ink);
+  font-size: 14px;
+  flex: 1;
+  border: 0;
+  outline: 0;
+}
+.example input::placeholder {
+  color: var(--muted);
+}
+.team ul,
+.messages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.team ul {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  margin-inline: -10px;
+}
+.person {
+  padding: 10px;
+  width: 100%;
+  text-align: left;
+  justify-content: start;
+  border-radius: 12px;
+  gap: 12px;
+  font-size: 14px;
+}
+.person:hover {
+  background: var(--faint);
+}
+.person[aria-pressed="true"] {
+  background: var(--lavender);
+}
+.person small {
+  display: block;
+  margin-top: 2px;
+}
+.presence {
+  position: relative;
+  flex-shrink: 0;
+}
+.presence img {
+  width: 40px;
+}
+.presence::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  position: absolute;
+  background: var(--grid);
+  border: 2px solid var(--paper);
+  bottom: -1px;
+  right: -1px;
+  border-radius: 50%;
+}
+.presence[data-online="true"]::after {
+  background: #2bbb80;
+}
+.none {
+  margin: 10px;
+  font-size: 14px;
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(20px, 2.4vw, 36px) 28px;
+}
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  margin: 38px 0 19px;
+  isolation: isolate;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: -24px -16px;
+  z-index: -1;
+  background-image: radial-gradient(var(--grid) 1px, transparent 1.1px);
+  background-size: 15px 15px;
+  mask-image: radial-gradient(ellipse at center, black 36%, transparent 74%);
+}
+.portrait img {
+  width: 154px;
+  animation: settle 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.profile h2 {
+  font-size: 22px;
+}
+.profile p {
+  margin: 3px 0 18px;
+  font-size: 14px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.actions :is(a, button) {
+  font-size: 13px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  gap: 7px;
+}
+.actions svg {
+  width: 15px;
+  height: 15px;
+}
+.activity {
+  margin: 26px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+}
+.activity figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 14px;
+}
+.bars {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(5px, 0.7vw, 10px);
+}
+.day {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+  align-content: end;
+}
+.day small {
+  font-size: 11px;
+}
+.day span {
+  background: color-mix(in srgb, var(--purple) 19%, var(--paper));
+  border-radius: 5px 5px 2px 2px;
+  transition:
+    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s;
+}
+.day span[data-peak="true"],
+.day:hover span {
+  background: var(--purple);
+}
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.stack {
+  display: flex;
+  gap: 0;
+}
+.stack img {
+  width: 29px;
+  margin-left: -7px;
+  border: 2px solid var(--paper);
+}
+.stack[data-shape="circle"] img {
+  border-radius: 50%;
+}
+.stack[data-shape="rounded"] img {
+  border-radius: 25%;
+}
+.messages {
+  flex: 1 0 300px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--grid) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.messages li {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+.messages button {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.messages button:hover {
+  transform: translateY(-2px);
+}
+.messages img {
+  width: 35px;
+}
+.meta {
+  font-size: 13px;
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  color: var(--ink);
+}
+.meta small {
+  font-size: 11px;
+}
+.messages p {
+  background: var(--faint);
+  color: var(--ink);
+  border-radius: 4px 13px 13px;
+  margin: 6px 0 0;
+  padding: 9px 13px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.messages .mine p {
+  background: var(--lavender);
+}
+.composer {
+  border-radius: 13px;
+  padding: 6px 7px 6px 10px;
+}
+.composer img {
+  width: 28px;
+}
+.composer button {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--paper);
+  flex-shrink: 0;
+}
+.composer button:enabled:hover {
+  background: var(--violet);
+  color: white;
+}
+@keyframes settle {
+  from {
+    transform: translateY(4px) scale(0.96);
+  }
+}
+@media (max-width: 1080px) {
+  .team,
+  .chat {
+    padding: 20px 18px;
+  }
+  .profile {
+    padding-inline: 18px;
+  }
+  .person {
+    gap: 9px;
+  }
+  .actions :is(a, button) {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 950px) {
+  .example {
+    grid-template-columns: 44% minmax(0, 1fr);
+  }
+  .example .chat {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .team,
+  .chat,
+  .profile {
+    padding-inline: 26px;
+  }
+  .chat {
+    padding-block: 24px;
+  }
+  .messages {
+    flex-basis: 280px;
+    gap: 15px;
+  }
+  .messages li {
+    max-width: 92%;
+  }
+  .messages .mine {
+    flex-direction: row-reverse;
+    align-self: end;
+  }
+  .mine .meta {
+    justify-content: flex-end;
+  }
+  .mine p {
+    border-radius: 13px 4px 13px 13px;
+  }
+  .activity {
+    max-width: 320px;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .title p {
+    max-width: 34ch;
+  }
+}
+@media (max-width: 650px) {
+  .example {
+    grid-template-columns: 1fr;
+    border-radius: 16px;
+  }
+  .example .profile {
+    border-left: 0;
+  }
+  .team,
+  .profile,
+  .chat {
+    padding-inline: 18px;
+  }
+  .team {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 17px;
+    border-bottom: 1px solid var(--line);
+  }
+  .heading span,
+  .identity {
+    display: none;
+  }
+  .search {
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    min-height: 36px;
+  }
+  .search input,
+  .composer input {
+    font-size: 16px;
+  }
+  .team ul {
+    padding: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+    width: 100%;
+    margin: 0;
+  }
+  .person {
+    width: min(100%, 44px);
+    margin-inline: auto;
+    padding: 0;
+  }
+  .presence {
+    flex-shrink: 1;
+    width: 100%;
+  }
+  .presence img {
+    width: min(100%, 44px);
+  }
+  .presence::after {
+    width: 7px;
+    height: 7px;
+  }
+  .person[aria-pressed="true"] {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+    background: none;
+  }
+  .person[data-shape="circle"] {
+    border-radius: 50%;
+  }
+  .person[data-shape="square"] {
+    border-radius: 0;
+  }
+  .portrait {
+    margin-block: 26px 16px;
+  }
+  .portrait img {
+    width: 130px;
+  }
+  .profile {
+    padding-bottom: 20px;
+  }
+  .activity {
+    margin-top: 22px;
+  }
+  .messages {
+    flex-basis: 320px;
+  }
+  .messages li {
+    max-width: 100%;
+  }
+  .messages p {
+    font-size: 14px;
+  }
+  .actions :is(a, button) {
+    font-size: 13px;
+  }
+  .none {
+    margin: 0;
+  }
+}

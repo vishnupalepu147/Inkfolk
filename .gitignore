@@ -1,0 +1,17 @@
+node_modules
+.next
+public/art
+public/downloads
+packages/avatars/dist
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+/.vercel/
+/previews/
+
+dist/
+public/oddfolk-avatars-*.tgz
+
+# local QA pages
+public/qa-*.html
+.DS_Store

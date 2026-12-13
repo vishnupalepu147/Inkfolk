@@ -1,0 +1,278 @@
+.guide {
+  display: grid;
+  grid-template-columns: minmax(165px, 215px) minmax(0, 750px);
+  justify-content: center;
+  gap: 7%;
+}
+.index {
+  position: sticky;
+  top: 34px;
+  align-self: start;
+  padding-top: 8px;
+}
+.index strong {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+}
+.index a {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  border-left: 2px solid var(--line);
+  padding: 10px 16px;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.index a:hover {
+  color: var(--ink);
+}
+.index a[aria-current] {
+  color: var(--purple);
+  border-color: var(--purple);
+}
+.jump {
+  display: none;
+}
+.article {
+  min-width: 0;
+}
+.article section {
+  scroll-margin-top: 28px;
+}
+.article section + section {
+  margin-top: 40px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+.article h1 {
+  font-size: clamp(29px, 3vw, 39px);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+.article h2 {
+  font-size: clamp(23px, 2vw, 27px);
+}
+.article h3 {
+  font-size: 17px;
+  letter-spacing: -0.03em;
+  margin: 26px 0 10px;
+}
+.article p {
+  line-height: 1.7;
+  margin: 13px 0 16px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.article section > :last-child {
+  margin-bottom: 0;
+}
+.article p a,
+.actions a:not(:global(.act)) {
+  color: var(--purple);
+  text-underline-offset: 3px;
+}
+.article p a:hover,
+.actions a:not(:global(.act)):hover {
+  text-decoration: underline;
+}
+.article p code {
+  font-size: 0.92em;
+  padding: 2px 5px;
+  color: var(--ink);
+  background: var(--faint);
+  border-radius: 5px;
+}
+.try {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 18px;
+}
+.try > img {
+  width: 68px;
+  height: 68px;
+}
+.try :global(.seedline) {
+  min-width: 0;
+}
+.try :global(.style-switch) {
+  flex-shrink: 0;
+}
+.actions {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-block: 20px;
+}
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.block {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 14px 0;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  background: var(--faint);
+  border-radius: 12px;
+}
+.block pre {
+  white-space: pre-wrap;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.7;
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+.block button {
+  position: relative;
+  color: var(--muted);
+  min-height: 24px;
+  width: 24px;
+}
+.block button:hover {
+  color: var(--purple);
+}
+.article table {
+  text-align: left;
+  width: 100%;
+  margin-block: 18px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-collapse: collapse;
+}
+.article th,
+.article td {
+  padding: 12px 10px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.article th:first-child {
+  padding-left: 0;
+  width: 25%;
+}
+.article tbody th {
+  color: var(--purple);
+}
+.article td {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 930px) {
+  .guide {
+    gap: 4%;
+  }
+  .try {
+    gap: 11px;
+  }
+  .try > img {
+    height: 50px;
+    width: 50px;
+  }
+  .try :global(.style-switch) button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .guide {
+    display: block;
+    padding-top: 14px;
+  }
+  .index {
+    display: none;
+  }
+  .jump {
+    z-index: 2;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--paper);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 26px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .jump select {
+    appearance: none;
+    padding: 6px 25px 6px 6px;
+    color: var(--purple);
+    text-align: right;
+    text-align-last: right;
+    outline-offset: 0;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+  }
+  .jump svg {
+    position: absolute;
+    right: 0;
+    pointer-events: none;
+    color: var(--purple);
+  }
+  .article section {
+    scroll-margin-top: 65px;
+  }
+  .article p {
+    font-size: 14px;
+  }
+  .article section + section {
+    margin-top: 28px;
+    padding-top: 28px;
+  }
+  .article th,
+  .article td {
+    font-size: 13px;
+    padding: 10px 5px;
+  }
+  .actions {
+    gap: 15px;
+  }
+  .actions a,
+  .actions a:global(.act) {
+    font-size: 13px;
+  }
+  .block {
+    padding: 12px;
+    gap: 10px;
+  }
+  .block pre {
+    font-size: 12.5px;
+  }
+}
+@media (max-width: 550px) {
+  .try {
+    display: grid;
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 10px 16px;
+    margin: 20px 0 16px;
+  }
+  .try > img {
+    grid-row: span 2;
+    width: 70px;
+    height: 70px;
+  }
+  .try :global(.seedline label) {
+    gap: 9px;
+    padding-left: 6px;
+    font-size: 13px;
+  }
+  .try :global(.seedline label input) {
+    padding-inline: 9px 4px;
+  }
+  .try :global(.style-switch) button {
+    font-size: 13px;
+    padding-inline: 5px;
+  }
+}
